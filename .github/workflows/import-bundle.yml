@@ -1,0 +1,59 @@
+name: Import project bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Temporary HTTPS URL of the MooTube project bundle
+        required: true
+        type: string
+      sha256:
+        description: SHA-256 checksum of the bundle
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    name: Import project files
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download and verify the bundle
+        env:
+          BUNDLE_URL: ${{ inputs.url }}
+          BUNDLE_SHA256: ${{ inputs.sha256 }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 "$BUNDLE_URL" -o "$RUNNER_TEMP/mootube.tar.gz"
+          echo "$BUNDLE_SHA256  $RUNNER_TEMP/mootube.tar.gz" | sha256sum -c -
+          test "$(tar -tzf "$RUNNER_TEMP/mootube.tar.gz" | wc -l)" -ge 180
+
+      - name: Unpack project files
+        run: |
+          set -euo pipefail
+          tar -xzf "$RUNNER_TEMP/mootube.tar.gz" -C "$GITHUB_WORKSPACE"
+          test -f README.md
+          test -f LICENSE
+          test -f src/App.tsx
+          test -f MOOTUBE_NO_ADS_POLICY.md
+
+      - name: Commit project files
+        run: |
+          set -euo pipefail
+          git config user.name "ThatNoisy"
+          git config user.email "ThatNoisy@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          git commit -m "Add MooTube v1.0.0 source, native projects, README, and license"
+          git push origin HEAD:main
