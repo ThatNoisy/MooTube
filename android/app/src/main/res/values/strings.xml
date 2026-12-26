@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MooTube</string>
+    <string name="title_activity_main">MooTube</string>
+    <string name="package_name">com.mootube.app</string>
+    <string name="custom_url_scheme">com.mootube.app</string>
+</resources>

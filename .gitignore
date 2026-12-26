@@ -1,0 +1,13 @@
+node_modules/
+dist/
+artifacts/
+.DS_Store
+*.log
+*.p12
+*.mobileprovision
+*.jks
+*.keystore
+release.keystore
+.env
+.env.*
+android/local.properties

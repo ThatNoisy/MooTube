@@ -1,0 +1,42 @@
+{
+  "name": "mootube",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "node scripts/verify-no-ads.mjs && tsc --noEmit && vite build && node scripts/verify-no-ads.mjs --dist",
+    "verify:no-ads": "node scripts/verify-no-ads.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "mobile:sync": "npm run build && cap sync",
+    "android:sync": "npm run build && cap sync android",
+    "ios:sync": "npm run build && cap sync ios",
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "android:open": "cap open android",
+    "ios:open": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.2",
+    "@capacitor/core": "8.7.2",
+    "@capacitor/ios": "8.7.2",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/outfit": "^6.0.0",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^6.0.0",
+    "@fontsource/instrument-serif": "^6.0.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "8.7.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "sharp": "^0.34.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
